@@ -207,8 +207,8 @@
             "en": "Beef tamal in red salsa"
           },
           "detalle": {
-            "es": "65 piezas.",
-            "en": "65 pieces."
+            "es": "60 piezas.",
+            "en": "60 pieces."
           },
           "imagen": "assets/cotizaciones/nc-tamal-rojo-2.webp"
         },
@@ -218,8 +218,8 @@
             "en": "Pork tamal in green salsa"
           },
           "detalle": {
-            "es": "65 piezas.",
-            "en": "65 pieces."
+            "es": "60 piezas.",
+            "en": "60 pieces."
           },
           "imagen": "assets/cotizaciones/nc-tamal-verde-2.webp"
         },
@@ -229,8 +229,8 @@
             "en": "Poblano and cheese tamal"
           },
           "detalle": {
-            "es": "Vegetariano · 20 piezas.",
-            "en": "Vegetarian · 20 pieces."
+            "es": "Vegetariano · 30 piezas.",
+            "en": "Vegetarian · 30 pieces."
           },
           "imagen": "assets/cotizaciones/nc-tamal-rajas.webp"
         },
