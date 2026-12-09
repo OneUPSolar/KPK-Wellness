@@ -180,8 +180,8 @@
       "cliente": "Karla Ruiz",
       "telCliente": "+526647080147",
       "emitida": {
-        "es": "21 de noviembre de 2026",
-        "en": "November 21, 2026"
+        "es": "9 de diciembre de 2026",
+        "en": "December 9, 2026"
       },
       "lugar": {
         "es": "Por confirmar",
@@ -195,10 +195,10 @@
         "es": "Hora de entrega por confirmar",
         "en": "Delivery time to be confirmed"
       },
-      "invitados": 100,
+      "invitados": 45,
       "piezas": {
-        "es": "300 tamales · 3 por persona",
-        "en": "300 tamales · 3 per guest"
+        "es": "135 tamales · 3 por persona",
+        "en": "135 tamales · 3 per guest"
       },
       "menu": [
         {
@@ -207,8 +207,8 @@
             "en": "Beef tamal in red salsa"
           },
           "detalle": {
-            "es": "130 piezas.",
-            "en": "130 pieces."
+            "es": "58 piezas.",
+            "en": "58 pieces."
           },
           "imagen": "assets/cotizaciones/nc-tamal-rojo-2.webp"
         },
@@ -218,8 +218,8 @@
             "en": "Pork tamal in green salsa"
           },
           "detalle": {
-            "es": "130 piezas.",
-            "en": "130 pieces."
+            "es": "58 piezas.",
+            "en": "58 pieces."
           },
           "imagen": "assets/cotizaciones/nc-tamal-verde-2.webp"
         },
@@ -229,8 +229,8 @@
             "en": "Poblano and cheese tamal"
           },
           "detalle": {
-            "es": "Vegetariano · 40 piezas.",
-            "en": "Vegetarian · 40 pieces."
+            "es": "Vegetariano · 19 piezas.",
+            "en": "Vegetarian · 19 pieces."
           },
           "imagen": "assets/cotizaciones/nc-tamal-rajas.webp"
         },
@@ -284,8 +284,8 @@
             "en": "Dessert: sweet tamal, $35 MXN each"
           },
           "detalle": {
-            "es": "De mantequilla, piña y queso crema. 100 piezas (1 por persona) = $3,500.",
-            "en": "Butter, pineapple and cream cheese. 100 pieces (1 per guest) = $3,500 MXN."
+            "es": "De mantequilla, piña y queso crema. 45 piezas (1 por persona) = $1,575.",
+            "en": "Butter, pineapple and cream cheese. 45 pieces (1 per guest) = $1,575 MXN."
           }
         }
       ],
