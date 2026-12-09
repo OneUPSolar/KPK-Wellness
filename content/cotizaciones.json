@@ -195,10 +195,10 @@
         "es": "Hora de entrega por confirmar",
         "en": "Delivery time to be confirmed"
       },
-      "invitados": 45,
+      "invitados": 50,
       "piezas": {
-        "es": "135 tamales · 3 por persona",
-        "en": "135 tamales · 3 per guest"
+        "es": "150 tamales · 3 por persona",
+        "en": "150 tamales · 3 per guest"
       },
       "menu": [
         {
@@ -207,8 +207,8 @@
             "en": "Beef tamal in red salsa"
           },
           "detalle": {
-            "es": "58 piezas.",
-            "en": "58 pieces."
+            "es": "65 piezas.",
+            "en": "65 pieces."
           },
           "imagen": "assets/cotizaciones/nc-tamal-rojo-2.webp"
         },
@@ -218,8 +218,8 @@
             "en": "Pork tamal in green salsa"
           },
           "detalle": {
-            "es": "58 piezas.",
-            "en": "58 pieces."
+            "es": "65 piezas.",
+            "en": "65 pieces."
           },
           "imagen": "assets/cotizaciones/nc-tamal-verde-2.webp"
         },
@@ -229,8 +229,8 @@
             "en": "Poblano and cheese tamal"
           },
           "detalle": {
-            "es": "Vegetariano · 19 piezas.",
-            "en": "Vegetarian · 19 pieces."
+            "es": "Vegetariano · 20 piezas.",
+            "en": "Vegetarian · 20 pieces."
           },
           "imagen": "assets/cotizaciones/nc-tamal-rajas.webp"
         },
@@ -258,7 +258,7 @@
         }
       ],
       "precio": {
-        "mxn": 187.5,
+        "mxn": 190,
         "usd": 0
       },
       "ivaPct": 16,
@@ -284,8 +284,8 @@
             "en": "Dessert: sweet tamal, $35 MXN each"
           },
           "detalle": {
-            "es": "De mantequilla, piña y queso crema. 45 piezas (1 por persona) = $1,575.",
-            "en": "Butter, pineapple and cream cheese. 45 pieces (1 per guest) = $1,575 MXN."
+            "es": "De mantequilla, piña y queso crema. 50 piezas (1 por persona) = $1,750.",
+            "en": "Butter, pineapple and cream cheese. 50 pieces (1 per guest) = $1,750 MXN."
           }
         }
       ],
