@@ -319,7 +319,8 @@
       },
       "inicio": "2026-12-20T13:00",
       "fin": "2026-12-20T17:00",
-      "portada": "assets/cotizaciones/nc-portada-tamales.webp"
+      "portada": "assets/cotizaciones/nc-portada-tamales.webp",
+      "descuentoEfectivoPct": 0
     }
   ],
   "chef": {
