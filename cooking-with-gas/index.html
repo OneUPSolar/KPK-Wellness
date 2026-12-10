@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cooking with Gas · KPK Wellness</title>
+<meta name="description" content="Cooking with Gas: el disco de la cocina de KPK Wellness. Groove, downtempo y rock en español para cocinar con Chef Karina Paz Kennedy.">
+<meta property="og:type" content="music.playlist">
+<meta property="og:url" content="https://kpkwellness.com/cooking-with-gas/">
+<meta property="og:title" content="Cooking with Gas · KPK Wellness">
+<meta property="og:description" content="El disco de la cocina de KPK Wellness. Ponlo y a cocinar.">
+<meta property="og:image" content="https://kpkwellness.com/assets/album/lado-a.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta property="og:image:alt" content="Portada del disco Cooking with Gas: tres cocineros en la cocina de KPK Wellness">
+<meta property="og:site_name" content="KPK Wellness">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#24180F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/assets/album/lado-a-1400.webp" imagesrcset="/assets/album/lado-a-700.webp 700w, /assets/album/lado-a-1400.webp 1400w" imagesizes="(min-width: 900px) 520px, 66vw">
+<style>
+  :root {
+    /* Marca KPK, pasada por un tocadiscos de los 70. */
+    --papel: #F7F5F1; --tinta: #1F2024; --eucalipto: #7A9E8E; --arena: #D9C9AE;
+    --nogal: #24180F; --nogal-2: #3A2718; --ambar: #E0A458; --mostaza: #C9952B; --crema: #F3E6CC; --crema-suave: rgba(243, 230, 204, .72);
+    --display: 'Cormorant Garamond', Georgia, serif; --texto: 'Inter', system-ui, -apple-system, sans-serif;
+    color-scheme: dark;
+    --s: min(66vw, 520px);           /* lado de la funda; con el vinilo fuera, el conjunto mide ~1.3 veces esto */
+  }
+  * { box-sizing: border-box; }
+  /* El vinilo girando y el grano se salen del borde: nunca deben crear scroll de lado. */
+  html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+  body {
+    margin: 0; min-height: 100dvh; color: var(--crema); background: var(--nogal);
+    font: 400 16px/1.55 var(--texto); -webkit-font-smoothing: antialiased; overflow-x: clip;
+  }
+  /* Luz de lámpara ámbar y grano de película: la sala donde suena el disco. */
+  .sala { position: fixed; inset: 0; z-index: -2; pointer-events: none;
+    background:
+      radial-gradient(60% 50% at 70% 35%, rgba(224, 164, 88, .28), rgba(224, 164, 88, 0) 70%),
+      radial-gradient(70% 60% at 15% 100%, rgba(122, 158, 142, .16), rgba(122, 158, 142, 0) 70%),
+      linear-gradient(180deg, var(--nogal-2), var(--nogal) 70%); }
+  .grano { position: fixed; inset: -50%; z-index: 5; pointer-events: none; opacity: .07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: grano 1s steps(4) infinite; }
+  @keyframes grano { 25% { transform: translate(-3%, 2%); } 50% { transform: translate(2%, -3%); } 75% { transform: translate(-2%, -1%); } }
+
+  main {
+    max-width: 1120px; margin: 0 auto; min-height: 100dvh;
+    padding: calc(28px + env(safe-area-inset-top, 0px)) 20px calc(40px + env(safe-area-inset-bottom, 0px));
+    display: grid; gap: 36px; align-content: center;
+  }
+  .marca { font: 600 11px/1 var(--texto); letter-spacing: .22em; text-transform: uppercase; color: var(--eucalipto); text-decoration: none; }
+  .marca:hover { color: var(--crema); }
+  .texto { min-width: 0; }
+  h1 { font: italic 600 clamp(2.6rem, 10vw, 5.6rem)/.92 var(--display); margin: 10px 0 14px; letter-spacing: -.01em; color: var(--crema);
+    text-shadow: 0 2px 0 rgba(0,0,0,.25); }
+  h1 { text-wrap: balance; }
+  h1 span { color: var(--ambar); }
+  .bajada { margin: 0; max-width: 34ch; color: var(--crema-suave); font-size: 1.02rem; }
+
+  /* ── El disco: funda al frente, vinilo detrás que sale hacia la derecha ── */
+  .escenario { position: relative; width: var(--s); aspect-ratio: 1; justify-self: center; margin-right: calc(var(--s) * .3); perspective: 1600px; }
+  .vinilo { position: absolute; inset: 2%; border-radius: 50%; z-index: 0; }
+  .disco { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; will-change: transform; /* gira sin parar */
+    background:
+      radial-gradient(circle, transparent 0 17.5%, #0c0b0a 17.5% 18.4%, transparent 18.4%),
+      repeating-radial-gradient(circle, #121110 0 1.2px, #1b1918 1.2px 2.6px),
+      #121110;
+    box-shadow: 0 18px 40px rgba(0,0,0,.55), inset 0 0 0 2px #0a0909, inset 0 0 0 7px #161413; }
+  .etiqueta { position: absolute; inset: 32%; border-radius: 50%; overflow: hidden; background: var(--nogal-2); box-shadow: 0 0 0 3px rgba(0,0,0,.35); }
+  .etiqueta img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; display: block; filter: sepia(.25) saturate(.9); }
+  .etiqueta::after { content: ''; position: absolute; inset: 0; border-radius: 50%;
+    background: radial-gradient(circle, var(--nogal) 0 3.2%, transparent 3.4%), radial-gradient(circle, transparent 0 62%, rgba(36,24,15,.55) 63% 66%, transparent 67%); }
+  .etiqueta b { position: absolute; left: 0; right: 0; top: 13%; text-align: center; font: italic 600 clamp(.6rem, 1.7vw, .9rem)/1 var(--display); color: var(--crema); text-shadow: 0 1px 3px rgba(0,0,0,.7); }
+  .etiqueta i { position: absolute; left: 0; right: 0; bottom: 12%; text-align: center; font: 600 clamp(.42rem, 1vw, .55rem)/1 var(--texto); font-style: normal; letter-spacing: .2em; color: var(--crema); text-shadow: 0 1px 3px rgba(0,0,0,.7); }
+  /* El brillo no gira: se queda quieto mientras los surcos pasan debajo. */
+  .brillo { position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+    background: conic-gradient(from 20deg, transparent 0 6%, rgba(255,255,255,.13) 11%, transparent 17% 50%, rgba(255,255,255,.09) 60%, transparent 66%);
+    -webkit-mask: radial-gradient(circle, transparent 0 33%, #000 33.5%); mask: radial-gradient(circle, transparent 0 33%, #000 33.5%); }
+
+  .funda { position: absolute; inset: 0; z-index: 1; transform-style: preserve-3d; }
+  .cara { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 3px; overflow: hidden;
+    box-shadow: 0 30px 60px -18px rgba(0,0,0,.7), 0 0 0 1px rgba(0,0,0,.4); background: var(--nogal-2); }
+  .cara img { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .cara.atras { transform: rotateY(180deg); }
+  /* Desgaste del cartón: aro de vinilo marcado y esquinas gastadas. */
+  .cara::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(circle at 50% 50%, transparent 0 44%, rgba(255,240,210,.07) 44.5% 45.2%, transparent 45.8%),
+      linear-gradient(135deg, rgba(255,240,210,.08), transparent 30% 70%, rgba(0,0,0,.18));
+    mix-blend-mode: screen; }
+
+  /* ── Controles ── */
+  .lados { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(0,0,0,.28); border: 1px solid rgba(243,230,204,.14); }
+  .lados button { font: 600 13px/1 var(--texto); letter-spacing: .06em; border: 0; background: none; color: var(--crema-suave); padding: 12px 18px; border-radius: 999px; cursor: pointer; min-height: 44px; transition: background-color .2s, color .2s; }
+  .lados button[aria-pressed="true"] { background: var(--crema); color: var(--nogal); }
+  .lados button:hover:not([aria-pressed="true"]), .pausa:hover { color: var(--crema); }
+  button, a { touch-action: manipulation; -webkit-tap-highlight-color: rgba(224,164,88,.25); }
+  .pausa { font: 600 13px/1 var(--texto); letter-spacing: .04em; min-height: 44px; padding: 0 14px; border-radius: 999px; cursor: pointer;
+    background: none; border: 1px solid rgba(243,230,204,.22); color: var(--crema-suave); display: inline-flex; align-items: center; gap: 8px; transition: color .2s, border-color .2s; }
+  .pausa:focus-visible { outline: 2px solid var(--ambar); outline-offset: 3px; }
+  .pausa svg { width: 14px; height: 14px; }
+  .quieto .grano { animation-play-state: paused; }
+  .lados button:focus-visible, .escuchar:focus-visible, .marca:focus-visible, .pie a:focus-visible { outline: 2px solid var(--ambar); outline-offset: 3px; }
+  .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 26px; }
+  .escuchar { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px;
+    background: var(--ambar); color: var(--nogal); font: 600 15px/1 var(--texto); text-decoration: none; transition: transform .18s ease, background-color .18s; }
+  .escuchar:hover { background: #ebb46c; transform: translateY(-1px); }
+  .escuchar svg { width: 20px; height: 20px; }
+
+  /* Contraportada: la lista de canciones, como al reverso del LP. */
+  .reverso { margin-top: 30px; padding-top: 22px; border-top: 1px solid rgba(243,230,204,.16); max-width: 440px; }
+  .reverso h2 { font: 600 11px/1 var(--texto); letter-spacing: .22em; text-transform: uppercase; color: var(--eucalipto); margin: 0 0 14px; }
+  .reverso ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; counter-reset: pista; }
+  .reverso li { display: grid; grid-template-columns: 2.2em 1fr; font-size: .94rem; counter-increment: pista; }
+  .reverso li::before { content: counter(pista, decimal-leading-zero); color: var(--mostaza); font-variant-numeric: tabular-nums; font-weight: 600; }
+  .reverso li span { color: var(--crema-suave); }
+  .reverso p { margin: 14px 0 0; font-size: .85rem; color: var(--crema-suave); }
+  .pie { font-size: .8rem; color: rgba(243,230,204,.64); }
+  .pie a { color: inherit; }
+  .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+
+  @media (min-width: 900px) {
+    main { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 40px; padding-top: 48px; }
+    .escenario { --s: min(42vw, 520px); grid-column: 2; grid-row: 1 / span 2; margin-right: calc(var(--s) * .46); }
+    .texto { grid-column: 1; grid-row: 1; }
+    .pie { grid-column: 1 / -1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .grano { animation: none; }
+    .escuchar, .lados button, .pausa { transition: none; }
+    .pausa { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="sala" aria-hidden="true"></div>
+<div class="grano" aria-hidden="true"></div>
+
+<main>
+  <div class="escenario" id="escenario">
+    <div class="vinilo" id="vinilo" aria-hidden="true">
+      <div class="disco" id="disco">
+        <div class="etiqueta">
+          <img id="etiqueta-img" src="/assets/album/lado-b-700.webp" alt="" width="700" height="700" decoding="async">
+          <b>Cooking with Gas</b>
+          <i id="etiqueta-lado">LADO A · 33⅓</i>
+        </div>
+      </div>
+      <div class="brillo"></div>
+    </div>
+    <div class="funda" id="funda">
+      <figure class="cara frente" style="margin:0">
+        <img src="/assets/album/lado-a-1400.webp" srcset="/assets/album/lado-a-700.webp 700w, /assets/album/lado-a-1400.webp 1400w" sizes="(min-width: 900px) 520px, 66vw"
+             width="1400" height="1400" alt="Lado A: Karina, con mandil azul, y dos cocineros picando verduras y camarones en la isla de concreto de la cocina de KPK Wellness, con el título Cook with KPK.">
+      </figure>
+      <figure class="cara atras" style="margin:0">
+        <img src="/assets/album/lado-b-1400.webp" srcset="/assets/album/lado-b-700.webp 700w, /assets/album/lado-b-1400.webp 1400w" sizes="(min-width: 900px) 520px, 66vw"
+             width="1400" height="1400" loading="lazy" alt="Lado B: los tres cocineros sonriendo mientras preparan verduras, cilantro y camarones, con el título Cook with KPK en letras curvas de los años setenta.">
+      </figure>
+    </div>
+  </div>
+
+  <div class="texto">
+    <a class="marca" href="/">KPK Wellness presenta</a>
+    <h1>Cooking <span>with</span> Gas</h1>
+    <p class="bajada">El disco de nuestra cocina. Groove lento, electrónica tranquila y rock en español para picar, marinar y servir sin prisa.</p>
+
+    <div class="acciones">
+      <div class="lados" role="group" aria-label="Lado del disco">
+        <button type="button" data-lado="a" aria-pressed="true">Lado A</button>
+        <button type="button" data-lado="b" aria-pressed="false">Lado B</button>
+      </div>
+      <a class="escuchar" href="https://open.spotify.com/playlist/6obdZmKgAWwkeI7P5ekaUa" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor" opacity=".18"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor"/></svg>
+        Escuchar en Spotify<span class="oculto"> (se abre en otra pestaña)</span>
+      </a>
+      <button type="button" class="pausa" id="pausa" aria-pressed="false">
+        <svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1.5" width="3.4" height="11" rx="1" fill="currentColor"/><rect x="8.6" y="1.5" width="3.4" height="11" rx="1" fill="currentColor"/></svg>
+        <span>Detener el disco</span>
+      </button>
+    </div>
+
+    <section class="reverso" aria-labelledby="lista">
+      <h2 id="lista">Lista de canciones</h2>
+      <ol>
+        <li><div>El Bandido <span>· Nicolas Jaar</span></div></li>
+        <li><div>Victory Lap <span>· Fred again.., Skepta, PlaqueBoyMax</span></div></li>
+        <li><div>You Wish <span>· Nightmares On Wax</span></div></li>
+        <li><div>Cuando Pase el Temblor <span>· Soda Stereo</span></div></li>
+        <li><div>Make Me Feel <span>· oskar med k</span></div></li>
+        <li><div>Days Without You (Crussen Remix) <span>· Satori, Miou Amadée</span></div></li>
+      </ol>
+      <p>Y 30 más. 36 canciones en total, sin country.</p>
+    </section>
+  </div>
+
+  <footer class="pie">Grabado en la cocina de <a href="/">KPK Wellness</a>.</footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script>
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var ancho = window.matchMedia("(min-width: 900px)");
+  var funda = document.getElementById("funda");
+  var vinilo = document.getElementById("vinilo");
+  var disco = document.getElementById("disco");
+  var etiquetaImg = document.getElementById("etiqueta-img");
+  var etiquetaLado = document.getElementById("etiqueta-lado");
+  var botones = Array.prototype.slice.call(document.querySelectorAll("[data-lado]"));
+  var lado = "a";
+
+  // Cuánto asoma el vinilo fuera de la funda (en % de su ancho).
+  function fuera() { return ancho.matches ? 48 : 30; }
+  // La etiqueta del disco lleva la otra portada: el lado A suena con la foto del B y viceversa.
+  function pintarEtiqueta(l) {
+    etiquetaImg.src = "/assets/album/lado-" + (l === "a" ? "b" : "a") + "-700.webp";
+    etiquetaLado.textContent = "LADO " + l.toUpperCase() + " · 33⅓";
+  }
+  function marcar(l) { botones.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lado") === l)); }); }
+
+  // Sin GSAP o con "reducir movimiento": el disco queda fuera y quieto; el lado cambia sin animar.
+  if (typeof gsap === "undefined" || reduce) {
+    document.getElementById("pausa").hidden = true;   // nada gira, no hay nada que detener
+    vinilo.style.transform = "translateX(" + fuera() + "%)";
+    ancho.addEventListener("change", function () { vinilo.style.transform = "translateX(" + fuera() + "%)"; });
+    botones.forEach(function (b) {
+      b.addEventListener("click", function () {
+        lado = b.getAttribute("data-lado");
+        funda.style.transform = lado === "b" ? "rotateY(180deg)" : "none";
+        pintarEtiqueta(lado); marcar(lado);
+      });
+    });
+    return;
+  }
+
+  // 33⅓ rpm: una vuelta cada 1.8 s. Arranca en cero y acelera como un tornamesa.
+  var giro = gsap.to(disco, { rotation: "+=360", duration: 1.8, ease: "none", repeat: -1, paused: true });
+  function arrancar(retraso) { giro.timeScale(0).play(); return gsap.to(giro, { timeScale: 1, duration: 1.6, ease: "power2.in", delay: retraso || 0 }); }
+  function frenar() { return gsap.to(giro, { timeScale: 0, duration: .5, ease: "power2.out" }); }
+
+  gsap.set(vinilo, { xPercent: 0 });
+  var intro = gsap.timeline({ defaults: { ease: "expo.out" } });
+  intro.from(".texto > *", { y: 24, autoAlpha: 0, duration: 1, stagger: .08 })
+       .from("#escenario", { y: 40, rotation: -4, autoAlpha: 0, duration: 1.2 }, 0)
+       .to(vinilo, { xPercent: fuera(), duration: 1.3, ease: "power3.out" }, .7)
+       .add(function () { arrancar(); }, 1.1);
+
+  ancho.addEventListener("change", function () { gsap.to(vinilo, { xPercent: fuera(), duration: .6, ease: "power2.out" }); });
+
+  // Con mouse, la funda se ladea un poco siguiendo el cursor.
+  if (window.matchMedia("(pointer: fine)").matches) {
+    var escenario = document.getElementById("escenario");
+    var rx = gsap.quickTo(escenario, "rotationX", { duration: .6, ease: "power3.out" });
+    var ry = gsap.quickTo(escenario, "rotationY", { duration: .6, ease: "power3.out" });
+    escenario.addEventListener("pointermove", function (e) {
+      var r = escenario.getBoundingClientRect();
+      ry(((e.clientX - r.left) / r.width - .5) * 10);
+      rx(-((e.clientY - r.top) / r.height - .5) * 10);
+    });
+    escenario.addEventListener("pointerleave", function () { rx(0); ry(0); });
+  }
+
+  // Voltear el disco: el vinilo entra a la funda, la funda gira y el vinilo vuelve a salir con la otra etiqueta.
+  var volteando = false;
+  botones.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var nuevo = b.getAttribute("data-lado");
+      if (nuevo === lado || volteando) return;
+      volteando = true; lado = nuevo; marcar(lado);
+      gsap.timeline({ onComplete: function () { volteando = false; } })
+        .add(frenar())
+        .to(vinilo, { xPercent: 0, duration: .55, ease: "power2.inOut" }, 0)
+        .to(funda, { rotationY: lado === "b" ? 180 : 0, duration: .9, ease: "power3.inOut" }, .35)
+        .add(function () { pintarEtiqueta(lado); }, .6)
+        .to(vinilo, { xPercent: fuera(), duration: 1, ease: "power3.out" }, 1.05)
+        .add(function () { if (!pausado) arrancar(); }, 1.3);
+    });
+  });
+
+  // Botón para detener el giro (y el grano): nadie tiene que ver algo moverse sin parar.
+  var pausado = false;
+  var pausa = document.getElementById("pausa");
+  pausa.addEventListener("click", function () {
+    pausado = !pausado;
+    pausa.setAttribute("aria-pressed", String(pausado));
+    pausa.querySelector("span").textContent = pausado ? "Girar el disco" : "Detener el disco";
+    document.body.classList.toggle("quieto", pausado);
+    if (pausado) frenar(); else arrancar();
+  });
+
+  // Si la pestaña no se ve, el disco descansa.
+  document.addEventListener("visibilitychange", function () { if (document.hidden) giro.pause(); else if (!pausado) giro.play(); });
+})();
+</script>
+</body>
+</html>
